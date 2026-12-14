@@ -48,3 +48,10 @@ Build and deploy a machine-learning solution to predict customer churn, from dat
 
 - **Cause:** A model available in a local MLflow directory may not be available at the same path in the deployed container.
 - **Fix:** Packaged the model artifacts into the Docker image and configured inference to load the model from the container path.
+
+### Prediction Explainability & Limitations
+
+- The current app returns a churn prediction: **“Likely to churn”** or **“Not likely to churn.”**
+- It does not currently show a churn probability or explain which customer details influenced the result.
+- The model identifies patterns in historical data. Its prediction is an estimate, not a confirmed outcome or an explanation of a customer’s intentions.
+- Adding per-customer feature explanations, such as SHAP values, would help show which inputs influenced each prediction.
